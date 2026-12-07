@@ -54,6 +54,8 @@ images:
 fetch:
   timeout_seconds: 20
   retries: 3
+  # Some sites (the Guardian) refuse unfamiliar bots; this still names the project.
+  user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 plain-news/0.1 (+https://github.com/dimkaram/plain-news)"
   snippet_chars: 300         # how much of each item's snippet the AI sees
   # Sentences containing any of these phrases are removed from snippets before the AI sees
   # them (ignoring case and accents): support-line notices, appeals, promotional lines.
