@@ -41,6 +41,7 @@ ai:
   summary_max_sentences: 2     # summaries are "up to" this many sentences
   max_stories_per_region: 25   # the most stories the AI may return per region
   max_calls_per_run: 12        # hard cap on AI calls per run (a bad answer is asked again once)
+  retries: 5                   # attempts per call on HTTP 429/5xx or timeouts (default 3); waits 2+4+8+16 s
 
 # Optional extra instructions for the AI, applied to every region. Empty by
 # default: plain news, no topic filtering. Example: "Ignore sport."
