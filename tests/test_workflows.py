@@ -19,8 +19,10 @@ class PublishWorkflowTests(unittest.TestCase):
     def setUp(self):
         self.text, self.wf = load("publish.yml")
 
-    def test_has_no_timer_of_its_own_and_can_be_started_by_hand_or_by_the_check(self):
-        self.assertEqual(set(self.wf["on"]), {"workflow_dispatch"})        # no schedule: the check starts it
+    def test_has_no_timer_of_its_own_and_starts_by_hand_by_the_check_or_on_code_changes(self):
+        self.assertEqual(set(self.wf["on"]), {"workflow_dispatch", "push"})        # no schedule: the check starts it
+        self.assertEqual(self.wf["on"]["push"]["branches"], ["main"])
+        self.assertIn("sources.yaml", self.wf["on"]["push"]["paths"])
 
     def test_least_privilege_permissions(self):
         self.assertEqual(self.wf["permissions"], {"contents": "read"})

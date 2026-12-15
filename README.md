@@ -197,6 +197,8 @@ schedule:
 - **Failures:** a failed run is retried at the next checks, up to `settings.max_attempts_per_update` times per update
   time, then it waits for the next update time.
 - **Run now:** *Actions, Publish, Run workflow.* A manual run counts as the update for any update time before it.
+- **On code changes:** a push to `main` that changes `plainnews/`, `sources.yaml`, `requirements.txt` or the Publish
+  workflow also runs Publish, so a fix shows up on the page straight away. Such a run counts like a manual one.
 - **What the check thinks:** `GITHUB_REPOSITORY=owner/name python -m plainnews.updates --dry-run` says whether an
   update is due and why, without starting anything.
 - **Cost:** about 48 short checks a day, each under a minute. Standard runners are free for public repositories, and
