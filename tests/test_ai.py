@@ -86,6 +86,14 @@ class PromptTests(unittest.TestCase):
         cfg = make_config(extra_rules="Ignore sport.")
         self.assertIn("Extra rules from the site owner:\nIgnore sport.", build_system_prompt("UK", "en", cfg))
 
+    def test_scope_rule_for_local_regions_only(self):
+        cfg = make_config()
+        greece = " ".join(build_system_prompt("Greece", "el", cfg, "greece").split())
+        self.assertIn("events outside Greece", greece)
+        self.assertIn("scores 1-3", greece)
+        self.assertNotIn("events outside", build_system_prompt("World", "en", cfg, "world"))
+        self.assertNotIn("events outside", build_system_prompt("Greece", "el", cfg))
+
     def test_one_sentence_wording(self):
         cfg = make_config(", summary_max_sentences: 1")
         self.assertIn("at most 1 sentence,", build_system_prompt("UK", "en", cfg))
