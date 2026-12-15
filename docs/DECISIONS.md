@@ -41,6 +41,13 @@ matter more than the choices.
   the Guardian's 403. It did not help and Bristol Post began returning HTTP 202,
   so it was reverted (PR #4). Blocked sources are replaced, not worked around;
   the Guardian is disabled and the Independent added.
+- **Greece has five sources, picked by reach, then one per owner.** Reuters
+  Institute 2026 and search-traffic rankings put Newsit, iefimerida and Proto
+  Thema at the top. Newsit and in.gr share an owner with To Vima, so they are
+  out. Proto Thema has no Greek RSS feed. iefimerida was added for reach and
+  efsyn for a centre-left voice. Naftemporiki shares an owner with efsyn and is
+  business-only, so it was left out. Ethnos and Channel 4 were also checked;
+  Channel 4 News went into UK.
 - **Sources are chosen for range, not volume.** A mix of public-service,
   independent and commercial outlets covers different viewpoints, as well as
   local and national coverage. Each must be free to read and have a feed that

@@ -301,7 +301,7 @@ footer says so, and the headline and links are always there to follow.
 - Many sources return the newest items first rather than the most important, which is why `max_items_considered`
   matters, and why the model, not the feed order, decides what ranks highly.
 - Feeds move and disappear without notice. The status log is how you will find out.
-- **The default sources are a choice, not a verdict.** The Greek set has no source left of centre-left, the Daily
+- **The default sources are a choice, not a verdict.** The Greek set has a single centre-left source (efsyn, whose ownership changed in 2025), the Daily
   Mail sits further right than "centre-right", and NBC News adds a US flavour to World. Edit `sources.yaml` to
   suit your own view.
 

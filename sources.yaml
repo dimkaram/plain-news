@@ -155,6 +155,23 @@ sources:
     max_items_considered: 15
     enabled: true
 
+  # Second most-read news site (Reuters Institute 2026). Mixed feed with some lifestyle and
+  # advertorial items; full article text in each item, so the feed is large.
+  - name: iefimerida
+    region: greece
+    language: el
+    feed_url: https://www.iefimerida.gr/rss.xml
+    max_items_considered: 20
+    enabled: true
+
+  # Centre-left voice; ownership changed in 2025 (51% sold to Dimitris Melissanidis).
+  - name: Efimerida ton Syntakton (efsyn)
+    region: greece
+    language: el
+    feed_url: https://www.efsyn.gr/feed/
+    max_items_considered: 20
+    enabled: true
+
   # Disabled fallback for Skai (same owner). Feed is a FeedBurner address.
   - name: Kathimerini
     region: greece
