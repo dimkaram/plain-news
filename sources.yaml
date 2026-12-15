@@ -1,8 +1,8 @@
 # plain-news configuration
 #
 # Edit this file to add, remove or tune sources. No code changes needed.
-# The update schedule is NOT here: GitHub reads it from
-# .github/workflows/ (see the README, "Changing the schedule").
+# Update times are set in settings.update_times below. The half-hourly check that
+# decides when to publish is in .github/workflows/ (see the README, "Schedule").
 
 site:
   title: "Plain news"

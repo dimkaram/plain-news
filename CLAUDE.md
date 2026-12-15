@@ -14,8 +14,10 @@ RSS feeds → Gemini groups and summarises → code ranks and renders. See READM
   `check-schedule.yml` decides when to start `publish.yml` (see `plainnews/updates.py`).
 - Free Gemini tier only, with no billing on the project. Keep calls per run low.
 - Scheduled workflows are disabled after 60 days without a commit. Bump `VERSION` to restart the clock.
-- Cloud sandboxes can't reach the feeds or Gemini. Verify those with a manual Publish run.
-- Keep it simple: no personalisation, no topic rules, few dependencies.
+- Cloud sandboxes can't reach the feeds or Gemini. Merging a change to `plainnews/`, `sources.yaml` or
+  `requirements.txt` starts Publish on its own, so check that run (or start one by hand) to verify.
+- Keep it simple: no personalisation, no topic filtering, few dependencies. The one built-in rule: non-world
+  regions score out-of-region stories low (see `docs/DECISIONS.md`).
 
 ## Working with the owner
 - One step at a time. For technical choices, state the preferred option and

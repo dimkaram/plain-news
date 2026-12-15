@@ -4,8 +4,8 @@ Static, non-personalised news summaries by region, aggregated from multiple sour
 
 Several times a day (four by default) a GitHub Action reads a set of news feeds, asks an AI model to merge duplicate stories and write
 a short summary of each, ranks the stories, and publishes a single static web page on GitHub Pages. The page
-shows the top stories overall (**All**) and for each region. Regions are just labels you choose, so they can
-be countries, cities or topics.
+shows the top stories overall (**All**) and for each region. Regions are labels you choose, usually places
+(countries, cities), plus an optional `world` region for everything else.
 
 **What it is not:** it does not personalise, track or profile anyone, it has no server or database, it
 does not translate (each summary is in its source's own language), it does not copy article text, and it
@@ -56,7 +56,9 @@ page says so in its header. If no feed can be reached at all, the build fails an
    (support-line notices, appeals, promotional lines) are removed from snippets.
 3. **Summarise:** for each region and language, one AI call receives the titles and snippets, never full
    articles. It groups items that report the same event, picks a lead item, writes a short summary and scores
-   the story from 1 to 10. A required answer format is enforced by the model's API.
+   the story from 1 to 10. For every region except `world`, stories about events outside that region score 1 to 3
+   unless the region is directly involved, so international news stays on the World tab. A required answer
+   format is enforced by the model's API.
 4. **Check and rank:** code checks every answer. Headlines are always the publishers' own titles. Summaries
    are dropped if they contain links or markup, numbers not found in the source text, or nothing beyond the
    headline, and a cut-off ending is trimmed back to the last complete sentence. Each extra source covering a
@@ -143,8 +145,10 @@ label_priority: [uk, world]
 - The order of `regions` is the order of the tabs. The **All** tab is always first.
 - `label_priority` lists every region id once. When two versions of a story tie on score, the region listed first
   is shown.
-- Regions are only labels, so you can use categories (`science`, `economy`) instead of places. The AI is told
-  to score stories "for a reader following *label* news".
+- The AI is told to score stories "for a reader following *label* news". For every region except one with the id
+  `world`, it is also told to score stories about events outside that region 1 to 3. This suits places. A topic
+  region (`science`) is not a place, so that rule would misjudge it: use `world` as the id for a catch-all
+  region, or change the rule in `build_system_prompt` in `plainnews/ai.py`.
 
 ### Sources
 
@@ -198,7 +202,9 @@ schedule:
   time, then it waits for the next update time.
 - **Run now:** *Actions, Publish, Run workflow.* A manual run counts as the update for any update time before it.
 - **On code changes:** a push to `main` that changes `plainnews/`, `sources.yaml`, `requirements.txt` or the Publish
-  workflow also runs Publish, so a fix shows up on the page straight away. Such a run counts like a manual one.
+  workflow also runs Publish, so a fix shows up on the page straight away. Such a run counts like a manual one,
+  and so does a failed one: it uses up one of the `settings.max_attempts_per_update` for the current update time.
+  Changes to the README, tests, docs or `VERSION` do not start a run.
 - **What the check thinks:** `GITHUB_REPOSITORY=owner/name python -m plainnews.updates --dry-run` says whether an
   update is due and why, without starting anything.
 - **Cost:** about 48 short checks a day, each under a minute. Standard runners are free for public repositories, and
