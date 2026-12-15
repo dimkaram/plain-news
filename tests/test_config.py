@@ -24,7 +24,7 @@ class RealConfigTests(unittest.TestCase):
         self.assertTrue(all(s.language == "el" for s in greece))
         kath = next(s for s in greece if s.name == "Kathimerini")
         self.assertFalse(kath.enabled)
-        self.assertEqual(sorted(s.name for s in greece if s.enabled), ["ERT News", "Efimerida ton Syntakton (efsyn)", "Skai", "To Vima", "iefimerida"])
+        self.assertEqual(sorted(s.name for s in greece if s.enabled), ["ERT News", "efsyn", "Skai", "To Vima", "iefimerida"])
 
     def test_runtime_defaults(self):
         self.assertEqual(self.cfg.fetch["retries"], 3)

@@ -166,7 +166,7 @@ sources:
     enabled: true
 
   # Centre-left voice; ownership changed in 2025 (51% sold to Dimitris Melissanidis).
-  - name: Efimerida ton Syntakton (efsyn)
+  - name: efsyn
     region: greece
     language: el
     feed_url: https://www.efsyn.gr/feed/
