@@ -1,7 +1,8 @@
 # Builds the news page and publishes it to GitHub Pages.
 #
 # It is started by the "Check schedule" workflow when an update time (settings.update_times in
-# sources.yaml) has passed, and by hand: Actions > Publish > Run workflow.
+# sources.yaml) has passed, by hand (Actions > Publish > Run workflow), and when code or
+# configuration changes on main (not for docs, tests or other files).
 #
 # One-time setup in the repository settings:
 #   Settings > Pages > Build and deployment > Source: "GitHub Actions"
@@ -14,6 +15,13 @@ run-name: "Publish (${{ github.event_name }}, by ${{ github.actor }})"
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - plainnews/**
+      - sources.yaml
+      - requirements.txt
+      - .github/workflows/publish.yml
 
 permissions:
   contents: read
