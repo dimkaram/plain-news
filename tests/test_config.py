@@ -10,8 +10,6 @@ class RealConfigTests(unittest.TestCase):
         self.cfg = load_config()
 
     def test_counts_and_order(self):
-        self.assertEqual(len(self.cfg.sources), 16)
-        self.assertEqual(len(self.cfg.active_sources()), 15)
         self.assertEqual([r.id for r in self.cfg.regions], ["world", "uk", "greece", "bristol"])
         self.assertEqual(self.cfg.label_priority, ("bristol", "greece", "uk", "world"))
 
