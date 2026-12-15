@@ -126,6 +126,13 @@ sources:
     max_items_considered: 25
     enabled: true
 
+  # Mixed UK and world feed, newest first: the Greece/UK scope rule keeps world items down.
+  - name: Channel 4 News
+    region: uk
+    feed_url: https://www.channel4.com/news/feed
+    max_items_considered: 20
+    enabled: true
+
   # ---- Greece (Greek language; one source per owner) ----
   - name: Skai
     region: greece
@@ -146,6 +153,23 @@ sources:
     language: el
     feed_url: https://www.ertnews.gr/feed/
     max_items_considered: 15
+    enabled: true
+
+  # Second most-read news site (Reuters Institute 2026). Mixed feed with some lifestyle and
+  # advertorial items; full article text in each item, so the feed is large.
+  - name: iefimerida
+    region: greece
+    language: el
+    feed_url: https://www.iefimerida.gr/rss.xml
+    max_items_considered: 20
+    enabled: true
+
+  # Centre-left voice; ownership changed in 2025 (51% sold to Dimitris Melissanidis).
+  - name: Efimerida ton Syntakton (efsyn)
+    region: greece
+    language: el
+    feed_url: https://www.efsyn.gr/feed/
+    max_items_considered: 20
     enabled: true
 
   # Disabled fallback for Skai (same owner). Feed is a FeedBurner address.
