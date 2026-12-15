@@ -109,9 +109,16 @@ sources:
     max_items_considered: 10
     enabled: true
 
+  # Disabled: returns HTTP 403 to GitHub's servers. Kept as a fallback.
   - name: The Guardian
     region: uk
     feed_url: https://www.theguardian.com/uk/rss
+    max_items_considered: 25
+    enabled: false
+
+  - name: The Independent
+    region: uk
+    feed_url: https://www.independent.co.uk/news/uk/rss
     max_items_considered: 25
     enabled: true
 
@@ -177,9 +184,16 @@ sources:
     max_items_considered: 15
     enabled: true
 
+  # Disabled: returns HTTP 403 to GitHub's servers. Kept as a fallback.
   - name: The Guardian
     region: world
     feed_url: https://www.theguardian.com/world/rss
+    max_items_considered: 25
+    enabled: false
+
+  - name: The Independent
+    region: world
+    feed_url: https://www.independent.co.uk/news/world/rss
     max_items_considered: 25
     enabled: true
 
